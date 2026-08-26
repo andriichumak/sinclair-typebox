@@ -111,7 +111,7 @@ function FromObject(schema: TObject, references: TSchema[], value: unknown): any
     // a non assignable property and continue.
     const propertyValue = Visit(schema.properties[key], references, defaulted[key])
     if (IsUndefined(propertyValue)) continue
-    defaulted[key] = Visit(schema.properties[key], references, defaulted[key])
+    defaulted[key] = propertyValue
   }
   // return if not additional properties
   if (!HasDefaultProperty(schema.additionalProperties)) return defaulted
